@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Helix Industries – Order Management</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #f5b611;
+    --gold-light: #fde68a;
+    --gold-pale: #fef9ec;
+    --navy: #2c3b48;
+    --navy-soft: #3d5166;
+    --cream: #fdf8f0;
+    --cream-dark: #f5ede0;
+    --blush: #fce4c8;
+    --sage: #e8f0e8;
+    --sky: #e0eef8;
+    --border: #e8d9c0;
+    --text: #2c3b48;
+    --text-muted: #7a8b97;
+    --error: #e05a4e;
+    --success: #4a9d6f;
+    --radius: 12px;
+    --radius-sm: 8px;
+    --shadow: 0 4px 24px rgba(44,59,72,0.08);
+    --shadow-lg: 0 8px 40px rgba(44,59,72,0.14);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    background-image:
+      radial-gradient(ellipse at 10% 20%, rgba(245,182,17,0.07) 0%, transparent 50%),
+      radial-gradient(ellipse at 90% 80%, rgba(44,59,72,0.05) 0%, transparent 50%);
+    min-height: 100vh;
+    color: var(--text);
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--navy);
+    background-image: linear-gradient(135deg, #2c3b48 0%, #3d5166 100%);
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 78px;
+    box-shadow: 0 4px 20px rgba(44,59,72,0.25);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .logo-wrap {
+    background: rgba(245,182,17,0.12);
+    border: 1.5px solid rgba(245,182,17,0.3);
+    border-radius: 10px;
+    padding: 8px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .logo-wrap svg { width: 36px; height: 36px; }
+
+  .brand-text { display: flex; flex-direction: column; }
+  .brand-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 0.3px;
+    line-height: 1.1;
+  }
+  .brand-sub {
+    font-size: 10px;
+    color: var(--gold-light);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-top: 2px;
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .header-badge {
+    background: rgba(245,182,17,0.15);
+    border: 1px solid rgba(245,182,17,0.35);
+    color: var(--gold-light);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 5px 14px;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+  }
+
+  /* ── MAIN CONTENT ── */
+  .page-wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+  }
+
+  .page-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 4px;
+  }
+  .page-subtitle {
+    font-size: 13.5px;
+    color: var(--text-muted);
+    margin-bottom: 32px;
+    font-weight: 400;
+  }
+
+  /* ── CARD ── */
+  .card {
+    background: #fff;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+    overflow: hidden;
+  }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 28px;
+    background: linear-gradient(135deg, var(--gold-pale) 0%, #fff8e6 100%);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .card-icon {
+    width: 36px; height: 36px;
+    border-radius: 9px;
+    background: var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(245,182,17,0.35);
+  }
+  .card-icon svg { width: 18px; height: 18px; fill: var(--navy); }
+
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .card-desc {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 1px;
+  }
+
+  .card-body {
+    padding: 24px 28px;
+  }
+
+  /* ── GRID ── */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 20px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px 20px; }
+  .col-span-2 { grid-column: span 2; }
+  .col-span-3 { grid-column: span 3; }
+
+  /* ── FORM CONTROLS ── */
+  .field { display: flex; flex-direction: column; gap: 6px; }
+
+  label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--navy-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+  }
+
+  .req { color: var(--gold); margin-left: 3px; font-size: 13px; }
+
+  input[type="text"],
+  input[type="date"],
+  input[type="number"],
+  select,
+  textarea {
+    width: 100%;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    background: var(--cream);
+    transition: all 0.2s;
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--gold);
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(245,182,17,0.15);
+  }
+
+  input.error, select.error, textarea.error {
+    border-color: var(--error);
+    background: #fff5f5;
+  }
+
+  .error-msg {
+    font-size: 11px;
+    color: var(--error);
+    font-weight: 500;
+    display: none;
+  }
+  .error-msg.visible { display: block; }
+
+  select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%232c3b48' stroke-width='1.8' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 36px;
+    cursor: pointer;
+  }
+
+  textarea { resize: vertical; min-height: 72px; }
+
+  /* Quantity row */
+  .qty-row {
+    display: flex;
+    gap: 8px;
+  }
+  .qty-row input { flex: 1; }
+  .qty-row select { width: 110px; flex-shrink: 0; }
+
+  /* ── MATERIAL SECTION ── */
+  .material-block {
+    background: linear-gradient(135deg, #f0f7ff 0%, #f8fbff 100%);
+    border: 1.5px solid #c8dff0;
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 14px;
+    position: relative;
+    transition: box-shadow 0.2s;
+  }
+  .material-block:hover { box-shadow: 0 4px 16px rgba(44,59,72,0.08); }
+
+  .material-block-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+
+  .material-num {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .num-badge {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--navy);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .material-label {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+
+  .remove-btn {
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    background: #fee2e2;
+    border: none;
+    color: var(--error);
+    font-size: 18px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    line-height: 1;
+    transition: all 0.2s;
+  }
+  .remove-btn:hover { background: #fecaca; transform: scale(1.1); }
+
+  .add-product-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 13px 20px;
+    background: transparent;
+    border: 2px dashed var(--gold);
+    border-radius: var(--radius);
+    color: var(--navy);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    justify-content: center;
+    margin-top: 4px;
+  }
+  .add-product-btn:hover {
+    background: var(--gold-pale);
+    border-color: var(--navy);
+    color: var(--navy);
+    transform: translateY(-1px);
+  }
+  .add-product-btn .plus-icon {
+    width: 24px; height: 24px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 17px;
+    color: var(--navy);
+    flex-shrink: 0;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  /* ── SUBMIT ── */
+  .submit-area {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px 0 0;
+  }
+
+  .btn-reset {
+    padding: 13px 28px;
+    border: 2px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: transparent;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-reset:hover { border-color: var(--navy); color: var(--navy); }
+
+  .btn-submit {
+    flex: 1;
+    max-width: 320px;
+    padding: 14px 28px;
+    background: linear-gradient(135deg, var(--gold) 0%, #e8a800 100%);
+    border: none;
+    border-radius: var(--radius-sm);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--navy);
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(245,182,17,0.4);
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    letter-spacing: 0.3px;
+  }
+  .btn-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(245,182,17,0.5);
+  }
+  .btn-submit:active { transform: translateY(0); }
+  .btn-submit svg { width: 18px; height: 18px; }
+
+  /* ── TOAST / MODAL ── */
+  .toast {
+    position: fixed;
+    bottom: 32px;
+    right: 32px;
+    background: var(--navy);
+    color: #fff;
+    padding: 14px 22px;
+    border-radius: var(--radius);
+    font-size: 14px;
+    font-weight: 500;
+    box-shadow: var(--shadow-lg);
+    display: none;
+    align-items: center;
+    gap: 10px;
+    z-index: 9999;
+    animation: slideUp 0.3s ease;
+    max-width: 360px;
+  }
+  .toast.show { display: flex; }
+  .toast.success { background: var(--success); }
+  .toast.error-toast { background: var(--error); }
+
+  @keyframes slideUp {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+
+  .modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(44,59,72,0.5);
+    backdrop-filter: blur(4px);
+    z-index: 1000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+  .modal-overlay.show { display: flex; }
+
+  .modal {
+    background: #fff;
+    border-radius: 16px;
+    padding: 36px 40px;
+    max-width: 440px;
+    width: 90%;
+    box-shadow: var(--shadow-lg);
+    text-align: center;
+    animation: fadeScale 0.25s ease;
+  }
+  @keyframes fadeScale {
+    from { transform: scale(0.93); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  .modal-icon {
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold-pale), #fff3cc);
+    border: 3px solid var(--gold);
+    margin: 0 auto 20px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .modal-icon svg { width: 32px; height: 32px; fill: var(--gold); }
+
+  .modal h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--navy);
+    margin-bottom: 10px;
+  }
+  .modal p { font-size: 14px; color: var(--text-muted); line-height: 1.6; }
+
+  .modal-config {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 16px;
+    margin: 20px 0;
+    text-align: left;
+  }
+  .modal-config label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+    display: block;
+    font-weight: 600;
+  }
+  .modal-config input {
+    width: 100%;
+    font-size: 13px;
+    padding: 9px 12px;
+  }
+  .modal-config .hint {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 6px;
+    line-height: 1.4;
+  }
+
+  .modal-actions { display: flex; gap: 10px; margin-top: 8px; }
+  .modal-actions button {
+    flex: 1;
+    padding: 11px;
+    border-radius: var(--radius-sm);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+  }
+  .btn-cancel { background: var(--cream-dark); color: var(--text-muted); }
+  .btn-cancel:hover { background: var(--border); }
+  .btn-confirm {
+    background: linear-gradient(135deg, var(--gold), #e8a800);
+    color: var(--navy);
+    box-shadow: 0 2px 8px rgba(245,182,17,0.35);
+  }
+  .btn-confirm:hover { box-shadow: 0 4px 14px rgba(245,182,17,0.5); }
+
+  /* ── LOADING SPINNER ── */
+  .spinner {
+    width: 18px; height: 18px;
+    border: 2.5px solid rgba(44,59,72,0.25);
+    border-top-color: var(--navy);
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    display: none;
+  }
+  .btn-submit.loading .spinner { display: block; }
+  .btn-submit.loading .btn-text { opacity: 0.6; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ── DIVIDER ── */
+  .section-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+    margin: 20px 0;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 640px) {
+    header { padding: 0 16px; }
+    .page-wrap { padding: 24px 14px 60px; }
+    .card-body { padding: 18px 16px; }
+    .card-header { padding: 14px 16px; }
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    .col-span-2, .col-span-3 { grid-column: span 1; }
+    .submit-area { flex-direction: column; }
+    .btn-submit { max-width: 100%; width: 100%; }
+  }
+
+  .config-info-bar {
+    background: linear-gradient(135deg, var(--navy), var(--navy-soft));
+    color: #fff;
+    border-radius: var(--radius-sm);
+    padding: 10px 16px;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+  .config-info-bar a {
+    color: var(--gold-light);
+    text-decoration: underline;
+    cursor: pointer;
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-left">
+    <div class="logo-wrap">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40.72 39.71">
+        <polygon fill="#f5b611" points="16.59 24.35 16.59 32.03 0 32.03 0 39.71 24.27 39.71 24.27 32.03 24.27 24.35 16.59 24.35"/>
+        <polygon fill="#fff" points="0 0 0 30.39 7.68 30.39 7.68 7.68 14.61 7.68 14.61 0 0 0"/>
+        <polygon fill="#fff" points="33.04 9.63 33.04 32.03 26.24 32.03 26.24 39.71 40.72 39.71 40.72 9.63 33.04 9.63"/>
+        <polygon fill="#f5b611" points="16.59 0 16.59 15.36 24.27 15.36 24.27 7.68 40.72 7.68 40.72 0 16.59 0"/>
+      </svg>
+    </div>
+    <div class="brand-text">
+      <div class="brand-name">Helix Industries</div>
+      <div class="brand-sub">Private Limited</div>
+    </div>
+  </div>
+  <div class="header-right">
+    <div class="header-badge">Order Management</div>
+  </div>
+</header>
+
+<!-- MAIN -->
+<div class="page-wrap">
+  <div class="page-title">New Order Entry</div>
+  <div class="page-subtitle">Fill in the details below to register a new material order.</div>
+
+  <div class="config-info-bar" id="configBar">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#f5b611" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+    Google Sheet not configured. <a onclick="openConfig()">Set up Google Sheet URL →</a>
+  </div>
+
+  <form id="orderForm" novalidate>
+
+    <!-- ORDER INFO -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><path d="M20 7H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+        </div>
+        <div>
+          <div class="card-title">Order Information</div>
+          <div class="card-desc">Basic order & contact details</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="grid-2">
+          <!-- Order Taken By -->
+          <div class="field">
+            <label>Order Taken By <span class="req">*</span></label>
+            <select id="orderTakenBy" onchange="toggleOtherField(this,'orderTakenByOther')">
+              <option value="">— Select —</option>
+              <option>Chandra Prakash</option>
+              <option>Gaurav</option>
+              <option>Saurabh</option>
+              <option value="Other">Other</option>
+            </select>
+            <div class="error-msg" id="err_orderTakenBy">Please select who took the order.</div>
+          </div>
+
+          <!-- Other Name -->
+          <div class="field" id="field_orderTakenByOther" style="display:none;">
+            <label>Name <span class="req">*</span></label>
+            <input type="text" id="orderTakenByOther" placeholder="Enter name">
+            <div class="error-msg" id="err_orderTakenByOther">Please enter a name.</div>
+          </div>
+
+          <!-- Order Date -->
+          <div class="field">
+            <label>Order Date <span class="req">*</span></label>
+            <input type="date" id="orderDate">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CUSTOMER DETAILS -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M20 21a8 8 0 1 0-16 0"/></svg>
+        </div>
+        <div>
+          <div class="card-title">Customer Details</div>
+          <div class="card-desc">Customer & billing information</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="grid-2">
+          <div class="field">
+            <label>Customer Name <span class="req">*</span></label>
+            <input type="text" id="customerName" placeholder="Full name">
+            <div class="error-msg" id="err_customerName">Customer name is required.</div>
+          </div>
+          <div class="field">
+            <label>Contact Number <span class="req">*</span></label>
+            <input type="text" id="contactNumber" placeholder="+91 XXXXX XXXXX" maxlength="15">
+            <div class="error-msg" id="err_contactNumber">Contact number is required.</div>
+          </div>
+          <div class="field">
+            <label>Billing Name</label>
+            <input type="text" id="billingName" placeholder="Billing name (if different)">
+          </div>
+          <div class="field">
+            <label>GST No.</label>
+            <input type="text" id="gstNo" placeholder="e.g. 07ABCDE1234F1Z5" maxlength="15">
+          </div>
+          <div class="field col-span-2">
+            <label>Billing Address</label>
+            <textarea id="billingAddress" placeholder="Full billing address…"></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MATERIAL DETAILS -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>
+        </div>
+        <div>
+          <div class="card-title">Material Details</div>
+          <div class="card-desc">Add one or more products to this order</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div id="materialsContainer"></div>
+        <button type="button" class="add-product-btn" onclick="addMaterial()">
+          <span class="plus-icon">+</span>
+          Add Another Product
+        </button>
+      </div>
+    </div>
+
+    <!-- DELIVERY & LOGISTICS -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13" rx="1"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+        </div>
+        <div>
+          <div class="card-title">Delivery & Logistics</div>
+          <div class="card-desc">Site, delivery date, and remarks</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="grid-2">
+          <div class="field">
+            <label>Site Address</label>
+            <input type="text" id="siteAddress" placeholder="Delivery site address">
+          </div>
+          <div class="field">
+            <label>Delivery Date</label>
+            <input type="date" id="deliveryDate">
+          </div>
+          <div class="field col-span-2">
+            <label>Remarks</label>
+            <textarea id="remarks" placeholder="Any special instructions or notes…"></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRICING & FINANCIALS -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        </div>
+        <div>
+          <div class="card-title">Pricing & Financials</div>
+          <div class="card-desc">Price, freight, and advance payments</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="grid-3">
+          <div class="field">
+            <label>Price (₹)</label>
+            <input type="text" id="price" placeholder="0.00">
+          </div>
+          <div class="field">
+            <label>Loading (₹)</label>
+            <input type="text" id="loading" placeholder="0.00">
+          </div>
+          <div class="field">
+            <label>Unloading (₹)</label>
+            <input type="text" id="unloading" placeholder="0.00">
+          </div>
+          <div class="field">
+            <label>Freight (₹)</label>
+            <input type="text" id="freight" placeholder="0.00">
+          </div>
+          <div class="field">
+            <label>Fitting (₹)</label>
+            <input type="text" id="fitting" placeholder="0.00">
+          </div>
+          <div class="field"></div>
+          <div class="section-divider col-span-3"></div>
+          <div class="field">
+            <label>Advance – AU (₹)</label>
+            <input type="text" id="advanceAU" placeholder="0.00">
+          </div>
+          <div class="field">
+            <label>Advance – HDFC (₹)</label>
+            <input type="text" id="advanceHDFC" placeholder="0.00">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUBMIT -->
+    <div class="submit-area">
+      <button type="button" class="btn-reset" onclick="resetForm()">Clear Form</button>
+      <button type="submit" class="btn-submit" id="submitBtn">
+        <div class="spinner"></div>
+        <svg class="btn-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="22 2 11 13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        <span class="btn-text">Submit Order</span>
+      </button>
+    </div>
+
+  </form>
+</div>
+
+<!-- GOOGLE SHEET CONFIG MODAL -->
+<div class="modal-overlay" id="configModal">
+  <div class="modal">
+    <div class="modal-icon">
+      <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+    </div>
+    <h2>Connect Google Sheet</h2>
+    <p>Enter your Google Apps Script Web App URL to enable automatic submission to Google Sheets.</p>
+    <div class="modal-config">
+      <label>Apps Script Web App URL</label>
+      <input type="text" id="scriptUrlInput" placeholder="https://script.google.com/macros/s/…/exec">
+      <div class="hint">
+        📋 <strong>How to set up:</strong> In Google Sheets → Extensions → Apps Script. Paste the provided script, deploy as Web App (Execute as: Me, Access: Anyone), and paste the URL above.
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeConfig()">Cancel</button>
+      <button class="btn-confirm" onclick="saveConfig()">Save & Connect</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ── PRODUCTS DATA ──
+const productMap = {
+  'Apollo': ['Hexagon','8x8 Quad','8x4','Kerbstone Round','Kerbstone Chamfered','Kerbstone Bullnose','Other'],
+  'Parijatha PBM+': ['Hexagon','Zigzag','I-Shape','8x4','Tricon','S-Paver','Other'],
+  'Rubber Mould': ['Jumbo','Zigzag','Euphrates','River Quad','3D Hexa','Cobble','8x4','4x4','Cobble 4.5"','X-Block','Cover Block Big','Cover Block Small','36 Striker','Cross Strip','Matrix','Riveira','BB Bali','BB Aruba','BB Maui','BB Maldives','BB Ibiza','BB Barbados','Cool Roof Tile','Drain Channel','Other'],
+  'Columbia': ['Quad','Zigzag','Bricks','Kerbstone Round','Kerbstone Chamfered','Other'],
+  'Other': ['Other']
+};
+const thicknesses = ['20 MM','25 MM','30 MM','60 MM','75 MM','80 MM','100 MM','150 MM','Other'];
+const grades = ['M-7.5','M-12.5','M-25','M-30','M-35','M-40','M-50'];
+const colors = ['Grey','Dark Grey','Red','Yellow','Chocolate','Orange','White','Blue','Green','Other'];
+
+let materialCount = 0;
+
+// ── SET TODAY'S DATE ──
+document.getElementById('orderDate').valueAsDate = new Date();
+
+// ── ADD FIRST MATERIAL BLOCK ──
+addMaterial();
+
+function addMaterial() {
+  materialCount++;
+  const idx = materialCount;
+  const container = document.getElementById('materialsContainer');
+  const div = document.createElement('div');
+  div.className = 'material-block';
+  div.id = `mat_${idx}`;
+  div.innerHTML = `
+    <div class="material-block-header">
+      <div class="material-num">
+        <div class="num-badge">${idx}</div>
+        <div class="material-label">Product ${idx}</div>
+      </div>
+      ${materialCount > 1 ? `<button type="button" class="remove-btn" onclick="removeMaterial(${idx})" title="Remove">×</button>` : ''}
+    </div>
+    <div class="grid-3" style="gap:14px 18px;">
+      <!-- Machine Name -->
+      <div class="field">
+        <label>Machine Name <span class="req">*</span></label>
+        <select id="machineName_${idx}" onchange="updateProducts(${idx})">
+          <option value="">— Select Machine —</option>
+          <option>Apollo</option>
+          <option>Parijatha PBM+</option>
+          <option>Rubber Mould</option>
+          <option>Columbia</option>
+          <option>Other</option>
+        </select>
+        <div class="error-msg" id="err_machineName_${idx}">Select a machine.</div>
+      </div>
+      <!-- Product -->
+      <div class="field">
+        <label>Product <span class="req">*</span></label>
+        <select id="product_${idx}" disabled>
+          <option value="">— Select Product —</option>
+        </select>
+        <div class="error-msg" id="err_product_${idx}">Select a product.</div>
+      </div>
+      <!-- Thickness -->
+      <div class="field">
+        <label>Thickness <span class="req">*</span></label>
+        <select id="thickness_${idx}" onchange="toggleThicknessOther(${idx})">
+          <option value="">— Select —</option>
+          ${thicknesses.map(t=>`<option>${t}</option>`).join('')}
+        </select>
+        <div class="error-msg" id="err_thickness_${idx}">Select thickness.</div>
+      </div>
+      <!-- Other Thickness -->
+      <div class="field" id="thicknessOtherField_${idx}" style="display:none;">
+        <label>Specify Thickness <span class="req">*</span></label>
+        <input type="text" id="thicknessOther_${idx}" placeholder="e.g. 45 MM">
+      </div>
+      <!-- Grade -->
+      <div class="field">
+        <label>Grade</label>
+        <select id="grade_${idx}">
+          <option value="">— Select —</option>
+          ${grades.map(g=>`<option>${g}</option>`).join('')}
+        </select>
+      </div>
+      <!-- Color -->
+      <div class="field">
+        <label>Color</label>
+        <select id="color_${idx}" onchange="toggleColorOther(${idx})">
+          <option value="">— Select —</option>
+          ${colors.map(c=>`<option>${c}</option>`).join('')}
+        </select>
+      </div>
+      <!-- Color Other -->
+      <div class="field" id="colorOtherField_${idx}" style="display:none;">
+        <label>Specify Color</label>
+        <input type="text" id="colorOther_${idx}" placeholder="Enter color">
+      </div>
+      <!-- Quantity -->
+      <div class="field">
+        <label>Quantity <span class="req">*</span></label>
+        <div class="qty-row">
+          <input type="text" id="quantity_${idx}" placeholder="0">
+          <select id="qtyUnit_${idx}">
+            <option>Pcs</option>
+            <option>Sqft</option>
+            <option>Sqm</option>
+          </select>
+        </div>
+        <div class="error-msg" id="err_quantity_${idx}">Enter quantity.</div>
+      </div>
+    </div>
+  `;
+  container.appendChild(div);
+  // animate
+  div.style.opacity = '0';
+  div.style.transform = 'translateY(10px)';
+  requestAnimationFrame(()=>{
+    div.style.transition = 'all 0.3s ease';
+    div.style.opacity = '1';
+    div.style.transform = 'translateY(0)';
+  });
+}
+
+function removeMaterial(idx) {
+  const el = document.getElementById(`mat_${idx}`);
+  el.style.transition = 'all 0.25s ease';
+  el.style.opacity = '0';
+  el.style.transform = 'scale(0.95)';
+  setTimeout(()=>el.remove(), 250);
+}
+
+function updateProducts(idx) {
+  const machine = document.getElementById(`machineName_${idx}`).value;
+  const productSel = document.getElementById(`product_${idx}`);
+  productSel.innerHTML = '<option value="">— Select Product —</option>';
+  if(machine && productMap[machine]) {
+    productMap[machine].forEach(p => {
+      productSel.innerHTML += `<option>${p}</option>`;
+    });
+    productSel.disabled = false;
+  } else {
+    productSel.disabled = true;
+  }
+}
+
+function toggleThicknessOther(idx) {
+  const val = document.getElementById(`thickness_${idx}`).value;
+  document.getElementById(`thicknessOtherField_${idx}`).style.display = val === 'Other' ? 'flex' : 'none';
+}
+
+function toggleColorOther(idx) {
+  const val = document.getElementById(`color_${idx}`).value;
+  document.getElementById(`colorOtherField_${idx}`).style.display = val === 'Other' ? 'flex' : 'none';
+}
+
+function toggleOtherField(sel, otherId) {
+  const wrap = document.getElementById(`field_${otherId}`);
+  if(wrap) wrap.style.display = sel.value === 'Other' ? 'flex' : 'none';
+}
+
+// ── VALIDATION ──
+function setError(id, errId, show) {
+  const el = document.getElementById(id);
+  const msg = document.getElementById(errId);
+  if(!el) return;
+  el.classList.toggle('error', show);
+  if(msg) msg.classList.toggle('visible', show);
+}
+
+function validateForm() {
+  let valid = true;
+
+  // Order Taken By
+  const otb = document.getElementById('orderTakenBy').value;
+  setError('orderTakenBy','err_orderTakenBy', !otb);
+  if(!otb) valid = false;
+  if(otb === 'Other') {
+    const otbOther = document.getElementById('orderTakenByOther').value.trim();
+    setError('orderTakenByOther','err_orderTakenByOther', !otbOther);
+    if(!otbOther) valid = false;
+  }
+
+  // Customer
+  const cn = document.getElementById('customerName').value.trim();
+  setError('customerName','err_customerName', !cn);
+  if(!cn) valid = false;
+
+  const ct = document.getElementById('contactNumber').value.trim();
+  setError('contactNumber','err_contactNumber', !ct);
+  if(!ct) valid = false;
+
+  // Materials
+  const blocks = document.querySelectorAll('.material-block');
+  blocks.forEach(block => {
+    const idx = block.id.replace('mat_','');
+    const mn = document.getElementById(`machineName_${idx}`)?.value;
+    setError(`machineName_${idx}`, `err_machineName_${idx}`, !mn);
+    if(!mn) valid = false;
+
+    const pr = document.getElementById(`product_${idx}`)?.value;
+    setError(`product_${idx}`, `err_product_${idx}`, !pr);
+    if(!pr) valid = false;
+
+    const th = document.getElementById(`thickness_${idx}`)?.value;
+    setError(`thickness_${idx}`, `err_thickness_${idx}`, !th);
+    if(!th) valid = false;
+
+    const qty = document.getElementById(`quantity_${idx}`)?.value.trim();
+    setError(`quantity_${idx}`, `err_quantity_${idx}`, !qty);
+    if(!qty) valid = false;
+  });
+
+  return valid;
+}
+
+// ── COLLECT DATA ──
+function collectData() {
+  const otb = document.getElementById('orderTakenBy').value;
+  const data = {
+    orderTakenBy: otb === 'Other' ? document.getElementById('orderTakenByOther').value.trim() : otb,
+    orderDate: document.getElementById('orderDate').value,
+    customerName: document.getElementById('customerName').value.trim(),
+    contactNumber: document.getElementById('contactNumber').value.trim(),
+    billingName: document.getElementById('billingName').value.trim(),
+    billingAddress: document.getElementById('billingAddress').value.trim(),
+    gstNo: document.getElementById('gstNo').value.trim(),
+    siteAddress: document.getElementById('siteAddress').value.trim(),
+    deliveryDate: document.getElementById('deliveryDate').value,
+    remarks: document.getElementById('remarks').value.trim(),
+    price: document.getElementById('price').value.trim(),
+    loading: document.getElementById('loading').value.trim(),
+    unloading: document.getElementById('unloading').value.trim(),
+    freight: document.getElementById('freight').value.trim(),
+    fitting: document.getElementById('fitting').value.trim(),
+    advanceAU: document.getElementById('advanceAU').value.trim(),
+    advanceHDFC: document.getElementById('advanceHDFC').value.trim(),
+    materials: []
+  };
+
+  document.querySelectorAll('.material-block').forEach(block => {
+    const idx = block.id.replace('mat_','');
+    const th = document.getElementById(`thickness_${idx}`).value;
+    const color = document.getElementById(`color_${idx}`).value;
+    data.materials.push({
+      machineName: document.getElementById(`machineName_${idx}`).value,
+      product: document.getElementById(`product_${idx}`).value,
+      thickness: th === 'Other' ? document.getElementById(`thicknessOther_${idx}`).value.trim() : th,
+      grade: document.getElementById(`grade_${idx}`).value,
+      color: color === 'Other' ? document.getElementById(`colorOther_${idx}`).value.trim() : color,
+      quantity: document.getElementById(`quantity_${idx}`).value.trim(),
+      qtyUnit: document.getElementById(`qtyUnit_${idx}`).value,
+    });
+  });
+
+  return data;
+}
+
+// ── SUBMIT ──
+document.getElementById('orderForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  if(!validateForm()) {
+    showToast('⚠️ Please fill in all required fields.', 'error-toast');
+    return;
+  }
+
+  const scriptUrl = localStorage.getItem('helixScriptUrl');
+  if(!scriptUrl) {
+    openConfig();
+    return;
+  }
+
+  const btn = document.getElementById('submitBtn');
+  btn.classList.add('loading');
+  btn.disabled = true;
+
+  const data = collectData();
+
+  // Flatten materials into rows for Google Sheets
+  const rows = data.materials.map(mat => ({
+    ...data,
+    materials: undefined,
+    machineName: mat.machineName,
+    product: mat.product,
+    thickness: mat.thickness,
+    grade: mat.grade,
+    color: mat.color,
+    quantity: mat.quantity,
+    qtyUnit: mat.qtyUnit,
+  }));
+
+  try {
+    const resp = await fetch(scriptUrl, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ rows })
+    });
+    showToast('✅ Order submitted successfully!', 'success');
+    resetForm();
+  } catch(err) {
+    showToast('❌ Submission failed. Check your connection.', 'error-toast');
+  } finally {
+    btn.classList.remove('loading');
+    btn.disabled = false;
+  }
+});
+
+function resetForm() {
+  document.getElementById('orderForm').reset();
+  document.getElementById('orderDate').valueAsDate = new Date();
+  document.getElementById('materialsContainer').innerHTML = '';
+  materialCount = 0;
+  addMaterial();
+  document.querySelectorAll('.error').forEach(el => el.classList.remove('error'));
+  document.querySelectorAll('.error-msg').forEach(el => el.classList.remove('visible'));
+  document.getElementById('field_orderTakenByOther').style.display = 'none';
+  showToast('Form cleared.', '');
+}
+
+// ── TOAST ──
+function showToast(msg, type) {
+  const t = document.getElementById('toast');
+  t.className = 'toast show ' + type;
+  t.textContent = msg;
+  setTimeout(()=>t.classList.remove('show'), 3500);
+}
+
+// ── CONFIG ──
+function openConfig() {
+  const saved = localStorage.getItem('helixScriptUrl');
+  if(saved) document.getElementById('scriptUrlInput').value = saved;
+  document.getElementById('configModal').classList.add('show');
+}
+
+function closeConfig() {
+  document.getElementById('configModal').classList.remove('show');
+}
+
+function saveConfig() {
+  const url = document.getElementById('scriptUrlInput').value.trim();
+  if(!url || !url.startsWith('https://')) {
+    showToast('⚠️ Enter a valid URL.', 'error-toast');
+    return;
+  }
+  localStorage.setItem('helixScriptUrl', url);
+  closeConfig();
+  document.getElementById('configBar').innerHTML = `
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+    Google Sheet connected. <a onclick="openConfig()">Edit URL →</a>
+  `;
+  showToast('✅ Google Sheet connected!', 'success');
+}
+
+// Check saved config on load
+window.addEventListener('load', () => {
+  const saved = localStorage.getItem('helixScriptUrl');
+  if(saved) {
+    document.getElementById('configBar').innerHTML = `
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+      Google Sheet connected. <a onclick="openConfig()">Edit URL →</a>
+    `;
+  }
+});
+
+// Close modal on overlay click
+document.getElementById('configModal').addEventListener('click', function(e) {
+  if(e.target === this) closeConfig();
+});
+</script>
+
+</body>
+</html>
